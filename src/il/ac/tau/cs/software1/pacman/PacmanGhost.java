@@ -5,16 +5,18 @@ import java.util.List;
 import il.ac.tau.cs.software1.components.ImageComponent;
 import il.ac.tau.cs.software1.core.CollisionDetection;
 import il.ac.tau.cs.software1.core.GameObject;
+import il.ac.tau.cs.software1.core.IMovementBehavior;
 import il.ac.tau.cs.software1.math.Vector2;
 
 public class PacmanGhost extends PacmanGameObject { 
     protected PacmanPlayer player;
     protected List<PacmanGameObject> objects;
+    protected IMovementBehavior movementBehavior;
 
-    public PacmanGhost(PacmanGridComponent initialPosition, ImageComponent imgComponent) {
+    public PacmanGhost(PacmanGridComponent initialPosition, ImageComponent imgComponent, IMovementBehavior movementBehavior) {
         super(initialPosition);
         this.imageComponent = imgComponent;
-        
+        this.movementBehavior = movementBehavior;
     }
 
     // Add these setters
@@ -27,24 +29,11 @@ public class PacmanGhost extends PacmanGameObject {
     }
 
     private Vector2 computeDirection(Vector2 playerPos, Vector2 ghostPos, List<PacmanGameObject> objects) {
-        // Default implementation - override in subclasses
-        if (playerPos.x < ghostPos.x) {
-         // Pacman is to the left, try left first, then up, down, right
-            return new Vector2(-1, 0);
-        
-        } else if  (playerPos.x > ghostPos.x) {
-            return new Vector2(1, 0); // right
-        } else if (playerPos.y < ghostPos.y) {
-            return new Vector2(0, -1); // down    
-        } else {
-            return new Vector2(0, 1); // up 
-        }
-
+        return movementBehavior.computeDirection(playerPos, ghostPos, objects);
     }
     
     @Override
     public void update() {     
-       
        Vector2 currentPos = new Vector2(this.gridComponent.x, this.gridComponent.y);
 	   Vector2 player = new Vector2(this.player.gridComponent.x, this.player.gridComponent.y);
 

@@ -3,6 +3,8 @@ package il.ac.tau.cs.software1.pacman;
 import java.io.*;
 import java.util.*;
 
+import il.ac.tau.cs.software1.core.NaiveChase;
+
 public class PacmanSceneReader {
 
 	public static List<PacmanGameObject> readScene(String filepath) {
@@ -43,7 +45,7 @@ public class PacmanSceneReader {
 		else if (c == '+')
 			objects.add(PacmanObjectFactory.spawnBonusDot(location));
 		else if (c == 'G')
-			objects.add(PacmanObjectFactory.spawnCatGhost(location));
+			objects.add(PacmanObjectFactory.spawnCatGhost(location, new NaiveChase()));
 	};
 
 }

@@ -1,6 +1,7 @@
 package il.ac.tau.cs.software1.pacman;
 
 import il.ac.tau.cs.software1.components.ImageComponent;
+import il.ac.tau.cs.software1.core.IMovementBehavior;
 
 public class PacmanObjectFactory {
 	
@@ -16,8 +17,8 @@ public class PacmanObjectFactory {
 		return new PacmanBonusDot(location);
 	}
 
-	public static PacmanGameObject spawnCatGhost(PacmanGridComponent location) {
-		PacmanGhost ghost = new PacmanGhost(location, new ImageComponent("cat"));
+	public static PacmanGameObject spawnCatGhost(PacmanGridComponent location, IMovementBehavior movementBehavior) {
+		PacmanGhost ghost = new PacmanGhost(location, new ImageComponent("cat"), movementBehavior);
 		return ghost;
 	}
 
