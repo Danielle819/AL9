@@ -22,11 +22,4 @@ public class RandomMove implements IMovementBehavior {
         }
         return new Vector2(-1, 0);
     }
-
-    public void main(String[] args){
-        Random rand = new Random();
-        for(int i = 0; i< 10; i++){
-            System.out.println(rand.nextInt(0, 4));
-        }
-    }
 }
